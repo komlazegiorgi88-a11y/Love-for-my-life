@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>მიყვარხარ, S</title>
+<meta name="claude:search" content="პატარა რომანტიკული საიტი S-სთვის. წერილი, ბარათები და სახალისო კითხვა იისფერ სტილში, ფონზე ჩამოცვენილი ვარდებით.">
+<style>
+:root{--bg:#170a33;--card:#2b1757;--ink:#f3eaff;--red:#9b4dff;--soft:#412378}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Georgia,serif;background-image:radial-gradient(circle at 50% 0,#4b1d91,transparent 70vh);text-align:center;overflow-x:hidden}
+section{max-width:520px;margin:0 auto;padding:44px 22px}
+h1,h2{line-height:1.15;margin:0 0 14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:12px 24px;background:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){.rose{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.rose{position:fixed;top:-40px;pointer-events:none;animation:fall linear infinite;z-index:8}
+@keyframes fall{to{transform:translate(50px,110vh) rotate(360deg)}}
+</style>
+<style>
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hero h1{font-size:clamp(52px,16vw,92px);font-style:italic;color:#e3c4ff;text-shadow:0 0 24px #a855f7}
+#heart{font-size:120px;background:none;color:#d6a8ff;padding:0;text-shadow:0 0 30px #b36bff;animation:beat 1.2s infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}20%{transform:scale(1.15)}}
+.fly{position:fixed;pointer-events:none;font-size:26px;animation:fly 1.6s ease-out forwards;z-index:9}
+@keyframes fly{to{transform:translate(var(--x),-240px) rotate(30deg);opacity:0}}
+</style>
+<section class="hero">
+  <h1>მიყვარხარ, S</h1>
+  <button id="heart" aria-label="დააჭირე გულებისთვის">♥</button>
+  <p>დააჭირე ჩემს გულს</p>
+</section>
+
+<style>
+#letter{display:none;background:var(--card);border-radius:18px;padding:26px;margin-top:20px;box-shadow:0 10px 30px #9b4dff66;text-align:left}
+#letter.open{display:block}
+</style>
+<section>
+  <h2>წერილი შენთვის 💌</h2>
+  <button id="open">გახსენი</button>
+  <div id="letter">
+    <p>ჩემო S,</p>
+    <p>ეს პატარა საიტი მხოლოდ შენთვის გავაკეთე, რადგან ერთხელ თქმა საკმარისი არ აღმოჩნდა.</p>
+    <p>შენ ჩვეულებრივ დღეებს განსაკუთრებულს ხდი. შენი ღიმილი ყველაზე მეტად მიყვარს და სწორედ შენ გინდა ყველაფერი მოგიყვე.</p>
+    <p>მიყვარხარ. დღეს, ხვალ და ყოველთვის.</p>
+    <p>შენი ♥</p>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid button{border-radius:18px;min-height:130px;padding:14px;background:var(--soft);color:var(--ink)}
+.grid button[aria-pressed=true]{background:var(--red);color:#fff}
+</style>
+<section>
+  <h2>რატომ მიყვარხარ</h2>
+  <p>დააჭირე თითოეულ ბარათს</p>
+  <div class="grid">
+    <button data-t="შენი ღიმილი მთელ დღეს მილამაზებს">♥</button>
+    <button data-t="შენთან შემიძლია ვიყო ისეთი, როგორიც ვარ">♥</button>
+    <button data-t="შენი სიცილი ჩემი საყვარელი ხმაა">♥</button>
+    <button data-t="უბრალოდ იმიტომ, რომ შენ ხარ">♥</button>
+  </div>
+</section>
+
+<style>
+#bear{font-size:130px;line-height:1.2;background:none;padding:0;transition:transform .2s}
+#bear:active{transform:scale(1.2) rotate(-8deg)}
+#cute{min-height:60px;font-size:22px;color:#ffb8e0}
+</style>
+<section>
+  <h2>პატარა დათუნია შენთვის</h2>
+  <button id="bear" aria-label="ჩაეხუტე დათუნიას">🧸</button>
+  <p id="cute" aria-live="polite">დამაჭირე და ჩამეხუტე</p>
+</section>
+
+<style>
+.ask{min-height:340px}
+#no{background:var(--card);color:var(--ink);position:relative;transition:transform .25s}
+#yes{margin-right:12px;transition:transform .25s}
+</style>
+<section class="ask">
+  <h2 id="q">S, შენც გიყვარვარ?</h2>
+  <button id="yes">კი</button><button id="no">არა</button>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+function burst(x,y,n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fly';s.textContent=['💜','🌹','✨','💕'][i%4];s.style.left=x-13+'px';s.style.top=y-13+'px';s.style.setProperty('--x',(Math.random()*240-120)+'px');s.style.animationDelay=Math.random()*.3+'s';document.body.append(s);setTimeout(()=>s.remove(),2200)}}
+const mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+$('heart').onclick=e=>{burst(...mid(e.currentTarget),10)};
+$('open').onclick=e=>{const o=$('letter').classList.toggle('open');e.target.textContent=o?'დახურე':'გახსენი'};
+document.querySelectorAll('.grid button').forEach(b=>{const front=b.textContent;b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?b.dataset.t:front}});
+let runs=0;
+$('no').onclick=()=>{runs++;$('no').style.transform=`translate(${(runs%2?1:-1)*60}px,${runs%3*35}px) scale(${Math.max(.5,1-runs*.1)})`;$('yes').style.transform=`scale(${Math.min(1.6,1+runs*.12)})`;if(runs>4){$('no').style.display='none'}};
+$('yes').onclick=()=>{$('q').textContent='ვაშა! ძალიან მიყვარხარ, S 💜';$('no').style.display='none';$('yes').style.transform='';burst(...mid($('yes')),30)};
+for(let i=0;i<28;i++){const f=document.createElement('span');f.className='rose';f.textContent='🌹';f.setAttribute('aria-hidden','true');f.style.cssText=`left:${Math.random()*95}%;font-size:${14+Math.random()*18}px;opacity:${.3+Math.random()*.6};animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(f)}
+const words=['ჩახუტება შენთვის 🤗','კოცნა ლოყაზე 😘','შენ ყველაზე საყვარელი ხარ 🥰','მომენატრე 🥺','ჩემი გული შენია 💜'];
+let w=0;
+$('bear').onclick=e=>{$('cute').textContent=words[w];w=(w+1)%words.length;burst(...mid(e.currentTarget),8)};
+</script>
+</body>
+</html>
